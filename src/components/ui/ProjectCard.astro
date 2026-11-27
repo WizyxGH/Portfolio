@@ -28,7 +28,7 @@ const rawSector = data.sector || data.category;
 const sectors: string[] = Array.isArray(rawSector) ? rawSector : (rawSector ? [rawSector] : []);
 ---
 <a href={`/creations/${slug}/`}
-    class={`projectCard group animate-on-scroll transition-all duration-600 bg-white dark:bg-dark-bg rounded-lg text-left cursor-pointer hover:bg-[#EDE9FE] dark:hover:bg-brand-dark p-2 dark:border-dark-bg block ${isHidden ? 'hidden' : ''}`}
+    class={`projectCard group animate-on-scroll transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] bg-white dark:bg-dark-bg rounded-lg text-left cursor-pointer hover:bg-[#EDE9FE] dark:hover:bg-brand-dark hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-primary/10 p-2 dark:border-dark-bg block ${isHidden ? 'hidden' : ''}`}
     data-project-id={data.id} data-title={data.title.toLowerCase()}
     data-description={data.description?.toLowerCase()}
     data-text={cleanText}

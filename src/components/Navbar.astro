@@ -107,7 +107,7 @@ const navigation = [
                                 <span data-i18n={item.i18n}>{item.title}</span>
                                 <i class='nav-dropdown-chevron bx bx-chevron-down text-lg text-gray-300 ml-auto lg:ml-0'></i>
                             </button>
-                            <ul class="nav-dropdown-menu hidden lg:group-hover:flex flex-col bg-white dark:bg-dark-bg text-brand-primary dark:text-brand-secondary lg:absolute lg:top-full lg:left-0 lg:mt-1 lg:shadow-xl lg:rounded-2xl lg:w-80 lg:p-2 border border-gray-150 dark:border-gray-800/80 transition-all duration-200">
+                            <ul class="nav-dropdown-menu hidden lg:group-hover:flex animate-spring-pop flex-col bg-white dark:bg-dark-bg text-brand-primary dark:text-brand-secondary lg:absolute lg:top-full lg:left-0 lg:mt-1 lg:shadow-xl lg:rounded-2xl lg:w-80 lg:p-2 border border-gray-150 dark:border-gray-800/80 transition-all duration-200">
                                 {item.dropdown.map((subitem) => (
                                     <li>
                                         {subitem.coming_soon ? (
@@ -256,7 +256,7 @@ const navigation = [
                     <span class="current-lang-code uppercase text-xs font-bold text-white tracking-wider">FR</span>
                     <i class='nav-dropdown-chevron bx bx-chevron-down text-lg text-gray-300 ml-auto lg:ml-0 transition-transform duration-200'></i>
                 </button>
-                <ul class="nav-dropdown-menu hidden lg:group-hover:flex flex-col bg-white dark:bg-dark-bg text-brand-primary dark:text-brand-secondary lg:absolute lg:top-full lg:right-0 lg:mt-1 lg:shadow-xl lg:rounded-2xl lg:w-64 lg:p-2 border border-gray-150 dark:border-gray-800/80 transition-all duration-200 z-50">
+                <ul class="nav-dropdown-menu hidden lg:group-hover:flex animate-spring-pop flex-col bg-white dark:bg-dark-bg text-brand-primary dark:text-brand-secondary lg:absolute lg:top-full lg:right-0 lg:mt-1 lg:shadow-xl lg:rounded-2xl lg:w-64 lg:p-2 border border-gray-150 dark:border-gray-800/80 transition-all duration-200 z-50">
                     <li>
                         <button type="button" class="lang-option group w-full block lg:px-3 px-6 py-2.5 bg-brand-muted dark:bg-brand-dark text-brand-primary dark:text-brand-secondary font-bold hover:bg-brand-muted dark:hover:bg-brand-dark hover:text-brand-primary dark:hover:text-brand-secondary lg:rounded-lg text-left transition-colors" data-lang="fr" aria-selected="true">
                             <div class="flex items-center gap-3">

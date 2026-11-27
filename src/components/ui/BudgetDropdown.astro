@@ -3,12 +3,12 @@
 ---
 <div class="relative mt-1 w-full">
     <input type="hidden" name="budget" id="budgetSelect" value="" />
-    <button type="button" id="budgetSelectBtn" class="w-full p-3 border-2 border-[#3E3E3E]/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-brand-secondary bg-white text-gray-800 dark:bg-dark-bg dark:border-[#3E3E3E] text-left transition-colors cursor-pointer flex justify-between items-center">
+    <button type="button" id="budgetSelectBtn" class="w-full p-3 border-2 border-[#3E3E3E]/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-brand-secondary bg-white text-gray-800 dark:bg-dark-bg dark:border-[#3E3E3E] text-left transition-all duration-200 active:scale-[0.99] cursor-pointer flex justify-between items-center">
         <span id="budgetSelectedText" class="text-gray-400 dark:text-gray-500">Sélectionnez une tranche...</span>
-        <i class='bx bx-chevron-down text-xl text-gray-500'></i>
+        <i id="budgetChevron" class='bx bx-chevron-down text-xl text-gray-500 transition-transform duration-200'></i>
     </button>
 
-    <ul id="budgetList" class="hidden absolute top-full left-0 mt-1 w-full bg-white dark:bg-[#1A1A1A] border border-[#3E3E3E]/20 dark:border-[#3E3E3E] rounded-xl shadow-lg z-50 overflow-hidden py-1">
+    <ul id="budgetList" class="hidden animate-spring-pop absolute top-full left-0 mt-1 w-full bg-white dark:bg-[#1A1A1A] border border-[#3E3E3E]/20 dark:border-[#3E3E3E] rounded-xl shadow-lg z-50 overflow-hidden py-1">
         <li class="budget-option p-3 hover:bg-gray-100 dark:hover:bg-[#2A2A2A] cursor-pointer transition-colors text-sm font-medium text-gray-800 dark:text-gray-200" data-value="Moins de 1 000 €">Moins de 1 000 €</li>
         <li class="budget-option p-3 hover:bg-gray-100 dark:hover:bg-[#2A2A2A] cursor-pointer transition-colors text-sm font-medium text-gray-800 dark:text-gray-200" data-value="1 000 € - 3 000 €">1 000 € - 3 000 €</li>
         <li class="budget-option p-3 hover:bg-gray-100 dark:hover:bg-[#2A2A2A] cursor-pointer transition-colors text-sm font-medium text-gray-800 dark:text-gray-200" data-value="3 000 € - 6 000 €">3 000 € - 6 000 €</li>
@@ -22,6 +22,7 @@
     document.addEventListener("DOMContentLoaded", () => {
         const btn = document.getElementById("budgetSelectBtn");
         const list = document.getElementById("budgetList");
+        const chevron = document.getElementById("budgetChevron");
         const input = document.getElementById("budgetSelect") as HTMLInputElement;
         const selectedText = document.getElementById("budgetSelectedText");
         const options = document.querySelectorAll(".budget-option");
@@ -30,12 +31,14 @@
             btn.addEventListener("click", (e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                list.classList.toggle("hidden");
+                const isHidden = list.classList.toggle("hidden");
+                chevron?.classList.toggle("rotate-180", !isHidden);
             });
 
             document.addEventListener("click", (e) => {
                 if (!btn.contains(e.target as Node) && !list.contains(e.target as Node)) {
                     list.classList.add("hidden");
+                    chevron?.classList.remove("rotate-180");
                 }
             });
 
@@ -53,6 +56,7 @@
                         option.classList.add("bg-gray-100", "dark:bg-[#2A2A2A]");
                         
                         list.classList.add("hidden");
+                        chevron?.classList.remove("rotate-180");
                         
                         // Déclencher l'event change pour la validation dans contact.js
                         input.dispatchEvent(new Event("change", { bubbles: true }));

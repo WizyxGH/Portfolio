@@ -17,10 +17,10 @@
         id="selectedFlagImg"
     />
     <span id="selectedPrefix" class="font-medium text-sm">+33</span>
-    <i class="bx bx-chevron-down text-gray-400"></i>
+    <i id="phoneCountryChevron" class="bx bx-chevron-down text-gray-400 transition-transform duration-200"></i>
 </button>
 
-<ul id="phoneCountryList" class="hidden absolute top-full left-0 mt-1 w-auto bg-white dark:bg-[#1A1A1A] border border-[#3E3E3E]/20 dark:border-[#3E3E3E] rounded-xl shadow-lg z-50 overflow-hidden py-1">
+<ul id="phoneCountryList" class="hidden animate-spring-pop absolute top-full left-0 mt-1 w-auto bg-white dark:bg-[#1A1A1A] border border-[#3E3E3E]/20 dark:border-[#3E3E3E] rounded-xl shadow-lg z-50 overflow-hidden py-1">
     <li class="country-option flex items-center gap-3 p-3 hover:bg-gray-100 dark:hover:bg-[#2A2A2A] cursor-pointer transition-colors bg-gray-100 dark:bg-[#2A2A2A]" data-value="+33" data-country="fr">
         <img src="https://flagcdn.com/w20/fr.png" srcset="https://flagcdn.com/w40/fr.png 2x" width="20" alt="FR" class="rounded-[2px]">
         <span class="text-sm font-medium text-gray-800 dark:text-gray-200">France (+33)</span>
@@ -55,6 +55,7 @@
     document.addEventListener("DOMContentLoaded", () => {
         const btn = document.getElementById("phoneCountryBtn");
         const list = document.getElementById("phoneCountryList");
+        const chevron = document.getElementById("phoneCountryChevron");
         const input = document.getElementById(
             "phoneCountryInput",
         ) as HTMLInputElement;
@@ -68,7 +69,8 @@
             btn.addEventListener("click", (e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                list.classList.toggle("hidden");
+                const isHidden = list.classList.toggle("hidden");
+                chevron?.classList.toggle("rotate-180", !isHidden);
             });
 
             document.addEventListener("click", (e) => {
@@ -77,6 +79,7 @@
                     !list.contains(e.target as Node)
                 ) {
                     list.classList.add("hidden");
+                    chevron?.classList.remove("rotate-180");
                 }
             });
 
@@ -111,6 +114,7 @@
                         );
 
                         list.classList.add('hidden');
+                        chevron?.classList.remove("rotate-180");
                     }
                 });
             });

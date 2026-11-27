@@ -234,26 +234,35 @@ function initScrollAnimations() {
 }
 
 function animateCounter(element) {
-    const target = parseInt(element.dataset.counter);
+    const target = parseInt(element.dataset.counter, 10);
     const suffix = element.dataset.suffix || '';
-    const finalText = element.dataset.final || null; // e.g. "Illimité"
-    const duration = 1500; // 1.5 seconds
-    const steps = 60;
-    const increment = target / steps;
-    let current = 0;
+    const finalText = element.dataset.final || null; // e.g. "∞"
+    const duration = 1400; // 1.4 seconds
 
-    // Reset to 0 before starting animation
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || isNaN(target)) {
+        element.textContent = finalText !== null ? finalText : target + suffix;
+        return;
+    }
+
+    const startTime = performance.now();
     element.textContent = '0';
 
-    const timer = setInterval(() => {
-        current += increment;
-        if (current >= target) {
+    function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // easeOutExpo : décélération naturelle en fin de course
+        const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        const current = Math.floor(eased * target);
+
+        if (progress >= 1) {
             element.textContent = finalText !== null ? finalText : target + suffix;
-            clearInterval(timer);
         } else {
-            element.textContent = Math.floor(current);
+            element.textContent = current;
+            requestAnimationFrame(step);
         }
-    }, duration / steps);
+    }
+
+    requestAnimationFrame(step);
 }
 
 // Initialize scroll animations when DOM is ready

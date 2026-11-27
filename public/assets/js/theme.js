@@ -34,11 +34,11 @@
 
         const icon = btn.querySelector('i');
         if (icon) {
-          icon.className = theme === 'dark' ? 'bx bx-moon text-xl' : 'bx bx-sun text-xl';
+          icon.className = theme === 'dark' ? 'bx bx-moon text-xl animate-icon-morph' : 'bx bx-sun text-xl animate-icon-morph';
         } else {
           btn.innerHTML = theme === 'dark'
-            ? '<i class="bx bx-moon text-xl"></i>'
-            : '<i class="bx bx-sun text-xl"></i>';
+            ? '<i class="bx bx-moon text-xl animate-icon-morph"></i>'
+            : '<i class="bx bx-sun text-xl animate-icon-morph"></i>';
         }
       });
     }

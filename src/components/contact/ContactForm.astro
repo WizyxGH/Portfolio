@@ -109,7 +109,7 @@ import BudgetDropdown from '../ui/BudgetDropdown.astro';
             </div>
             
             <!-- Selected state (hidden initially) -->
-            <div id="dropZonePreview" class="hidden w-full flex items-center justify-between bg-brand-surface dark:bg-brand-dark border border-brand-light/20 dark:border-[#281E5A]/30 p-3 rounded-xl">
+            <div id="dropZonePreview" class="hidden animate-spring-pop w-full flex items-center justify-between bg-brand-surface dark:bg-brand-dark border border-brand-light/20 dark:border-[#281E5A]/30 p-3 rounded-xl">
                 <div class="flex items-center gap-3 truncate">
                     <div class="w-10 h-10 rounded-lg bg-brand-primary/10 text-brand-primary dark:text-brand-secondary flex items-center justify-center text-xl shrink-0">
                         <i class='bx bx-file' id="fileIcon"></i>
@@ -135,6 +135,6 @@ import BudgetDropdown from '../ui/BudgetDropdown.astro';
     </Button>
 
     <!-- Feedback -->
-    <p id="formMessage" role="status" aria-live="polite" class="text-center mt-2 font-medium text-green-600 hidden">Message envoyé !</p>
+    <p id="formMessage" role="status" aria-live="polite" class="text-center mt-2 font-medium text-green-600 hidden animate-spring-pop">Message envoyé !</p>
 </form>
 

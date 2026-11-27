@@ -344,7 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dropZone.addEventListener(eventName, (e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                dropZone.classList.add('border-[#411FEB]', 'dark:border-[#5536ED]', 'bg-[#411FEB]/5', 'dark:bg-[#5536ED]/5');
+                dropZone.classList.add('border-[#411FEB]', 'dark:border-[#5536ED]', 'bg-[#411FEB]/5', 'dark:bg-[#5536ED]/5', 'scale-[1.015]', 'shadow-md', 'dropzone-dragging');
             }, false);
         });
 
@@ -352,6 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dropZone.addEventListener(eventName, (e) => {
                 e.preventDefault();
                 e.stopPropagation();
+                dropZone.classList.remove('scale-[1.015]', 'shadow-md', 'dropzone-dragging');
                 if (fileInput.files.length === 0) {
                     dropZone.classList.remove('border-[#411FEB]', 'dark:border-[#5536ED]', 'bg-[#411FEB]/5', 'dark:bg-[#5536ED]/5');
                 }
